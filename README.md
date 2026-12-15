@@ -1,5 +1,7 @@
 # EMR Finanças V2
 
+![Arte de apresentação do EMR Finanças V2](docs/emr-financas-vitrine.png)
+
 Sistema de finanças pessoais com **Java 17, Spring Boot, React, TypeScript e PostgreSQL**. Reúne recebimentos, gastos e investimentos em um dashboard e oferece cadastro, gerenciamento de perfil e recuperação de senha.
 
 [Abra a aplicação](https://painel-emr-finan-as.vercel.app/login) · [Veja a captura do dashboard no portfólio](https://portfolio-emerson-salles.vercel.app/projects/emr-financas-dashboard.png)
