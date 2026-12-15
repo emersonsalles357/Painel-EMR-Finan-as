@@ -1,6 +1,16 @@
 # EMR Finanças V2
 
-Aplicação React + TypeScript com API Java 17 / Spring Boot 4.1.1, Spring Security stateless, JWT, BCrypt, roles USER/ADMIN, isolamento por usuário, perfil, recuperação de senha e dashboard com dados reais. PostgreSQL 16, schema gerenciado por Flyway V001–V006 e Hibernate `validate`. Em produção, Flyway roda em processo separado do HTTP; veja [integração Task 5](deploy/TASK5_LOCAL_INTEGRATION.md).
+![Arte de apresentação do EMR Finanças V2](docs/emr-financas-vitrine.png)
+
+Sistema de finanças pessoais com **Java 17, Spring Boot, React, TypeScript e PostgreSQL**. Reúne recebimentos, gastos e investimentos em um dashboard e oferece cadastro, gerenciamento de perfil e recuperação de senha.
+
+[Abra a aplicação](https://painel-emr-finan-as.vercel.app/login) · [Veja a captura do dashboard no portfólio](https://portfolio-emerson-salles.vercel.app/projects/emr-financas-dashboard.png)
+
+## Arquitetura e segurança
+
+- **Frontend:** React, TypeScript e Vite.
+- **API:** Java 17, Spring Boot 4.1.1 e Spring Security, com JWT, senhas armazenadas com BCrypt, papéis USER/ADMIN e isolamento dos dados por usuário.
+- **Banco de dados:** PostgreSQL 16, com migrações versionadas pelo Flyway (V001–V006) e validação de esquema pelo Hibernate. Em produção, o migrador roda separadamente do serviço HTTP. Veja o [roteiro de integração](deploy/TASK5_LOCAL_INTEGRATION.md).
 
 ## Execução local
 
@@ -51,7 +61,7 @@ Use `SPRING_PROFILES_ACTIVE=prod`. Configure no gerenciador de secrets:
 
 A validação de produção acontece antes da criação do datasource e recusa defaults inseguros, TLS reduzido, baseline automático, seeds, isenção de rate limit, origens inválidas e segredo JWT curto/repetitivo. A checagem de formato não comprova entropia: a geração criptográfica continua obrigatória.
 
-O Dockerfile gera o backend com testes, usa Java 17 JRE e usuário sem root, ativa prod e não embute secrets. O frontend deve ser publicado separadamente. Não há plataforma final de deploy configurada.
+O Dockerfile gera o backend com testes, usa Java 17 JRE e usuário sem root, ativa prod e não embute secrets. O frontend é publicado separadamente na Vercel e a API no Render. Veja o [relatório do release](docs/RELATORIO-RELEASE-FINAL-MAIN.md) para o registro da publicação.
 
 ## Banco, segurança e operação
 
